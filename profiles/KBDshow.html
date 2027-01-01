@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<title>Kinh Bản Duyên</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body { max-width: 62rem; margin: auto; font: 1rem/1.55 system-ui, sans-serif; color: #202932 }
+button { cursor:pointer; font:inherit; padding: .35rem .6rem; margin:.2rem; max-width:100% }
+dialog { box-sizing:border-box; max-width:95vw }
+
+
+.container {
+  padding: 10px;
+}
+
+#khai-thi-keyword {
+  -webkit-appearance: none;
+  appearance: none;
+  width: min(100%, 36rem);
+  min-height: 44px;
+  margin: 4px 0;
+  padding: 8px 12px;
+  border: 2px solid #5f6368;
+  border-radius: 6px;
+  background: #fff;
+  color: #171717;
+  font-size: 16px;
+}
+
+#khai-thi-keyword:focus {
+  outline: 2px solid #1864ab;
+  outline-offset: 2px;
+}
+
+#khai-thi-results li {
+  margin-bottom: 12px;
+}
+
+#khai-thi-letter {
+  width: min(48rem, calc(100% - 24px));
+  max-height: 90vh;
+  border: 1px solid #777;
+  padding: 16px;
+  overflow: auto;
+}
+
+#khai-thi-letter::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+#khai-thi-letter form {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 4px 0;
+}
+
+#khai-thi-letter mark {
+  background: #fff0a3;
+  color: #171717;
+  font-weight: bold;
+}
+
+.khai-thi-expand {
+  min-height: 44px;
+  margin: 8px 0;
+}
+
+#khai-thi-letter-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#suggest-panel {max-width: 48rem; padding: 14px; background: #f3f7fa; border-radius: 8px; margin-top: 8px}
+#suggest-panel button, #suggest-run {min-height: 40px; margin: 3px 4px 3px 0}
+#suggest-list li {margin: 12px 0; padding-top: 8px; border-top: 1px solid #bbcbd4}
+#suggest-list code {display:block; overflow-wrap:anywhere; color:#164971}
+</style>
+<body class="w3-content w3-border-left w3-border-right">
+
+<main class="container">
+  <h1>Kinh Bản Duyên</h1>
+  <form id="khai-thi-search" role="search">
+    <label for="khai-thi-keyword">Từ khóa hoặc mô tả câu chuyện bằng tiếng Việt</label><br>
+    <input type="search" id="khai-thi-keyword" name="keyword" enterkeyhint="search"
+           placeholder="Ví dụ: Người cha đi tìm đứa con đã mất" aria-describedby="khai-thi-help">
+    <button type="submit">Tìm kiếm sách</button>
+    <button type="button" id="suggest-run" aria-controls="suggest-panel">Gợi ý thông minh</button>
+    <p><small>Gợi ý thông minh hiển thị kết quả theo từ khóa trước, sau đó bổ sung các đoạn gần nghĩa. Nội dung bạn nhập được xử lý ngay trên thiết bị.</small></p>
+    <div id="suggest-panel" hidden>
+      <div id="suggest-status" role="status"></div>
+      <ol id="suggest-list"></ol>
+    </div>
+    <p id="khai-thi-help">
+      Tìm sách: từ có dấu phải khớp đúng dấu. Từ không dấu khớp cả các dạng có dấu. Ví dụ <code>phien nao (tham | san (niem phat | nhan nhuc))</code>.
+      Các từ trong cụm từ phải liền nhau, kể cả dấu câu nếu có. Dấu <code>|</code> là “hoặc”.
+      Dùng <code>&amp;</code> hoặc đặt cụm từ cạnh nhóm ngoặc để yêu cầu cùng xuất hiện trong một câu.
+    </p>
+  </form>
+  <p id="khai-thi-status" role="status"></p>
+  <noscript>Hãy bật JavaScript để tìm kiếm sách.</noscript>
+  <ol id="khai-thi-results"></ol>
+  <button type="button" id="khai-thi-more" hidden>Xem thêm</button>
+</main>
+<dialog id="khai-thi-letter" aria-labelledby="khai-thi-letter-title">
+  <form method="dialog">
+    <button value="close" autofocus>Đóng</button>
+    <button type="button" id="khai-thi-share" disabled>Sao chép liên kết</button>
+    <button type="button" id="khai-thi-copy" disabled>Sao chép đoạn trích</button>
+    <div id="khai-thi-letter-status" role="status"></div>
+    <div id="khai-thi-letter-source"></div>
+  </form>
+  <h2 id="khai-thi-letter-title">Đoạn trích Kinh Bản Duyên</h2>
+  <button type="button" class="khai-thi-expand" id="khai-thi-previous" aria-controls="khai-thi-letter-body" hidden>+ Đoạn trước</button>
+  <div id="khai-thi-letter-body"></div>
+  <button type="button" class="khai-thi-expand" id="khai-thi-next" aria-controls="khai-thi-letter-body" hidden>+ Đoạn sau</button>
+</dialog>
+<script src="search-common.js?v=20261231-10" data-collection="kbd" defer></script>
+</body>
+</html>
